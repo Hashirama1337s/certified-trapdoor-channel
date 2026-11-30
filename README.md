@@ -12,11 +12,17 @@ Moki & Julio (AI-assisted) · 2026 · version 1.0
 
 ## In plain words
 
-A box holds one ball, black or white. You drop a ball in, and one of the two balls inside falls out at random. Someone watching the balls fall out tries to read your message. The capacity C is the most bits per drop you can get across. Nobody knows its exact value.
+**The big question.** A box holds one ball, black or white. You drop a ball in, and one of the two inside falls out at random. Someone watching the balls fall out tries to read your message. How many bits per drop can get through? That is the capacity C. David Blackwell asked in 1961, and nobody knows its exact value.
 
-We give a number that C cannot be below (the floor) and a number that C cannot be above (the ceiling). The floor is the performance of one explicit recipe for choosing balls, with every rounding error of the computation bounded. The ceiling is a table of predictions about the falling balls; a theorem from 2019 and 2023 work says that if no input can surprise the table by more than r bits per drop, then C is at most r, and we check every case in exact arithmetic, rounding upward.
+**The picture.** Information is surprise. Let the watcher keep a table of guesses about the next ball out. If no way of dropping balls can surprise that table by more than r bits per drop, beyond the surprise the box's own coin flip causes anyway, you cannot be getting more than r bits across: r is a **ceiling** on C. The **floor** is the plain side: one explicit recipe for choosing balls, whose rate we compute with every rounding error bounded. **Where the picture breaks.** The surprise bound must hold for every possible input, so we check every step in exact arithmetic, rounding upward; and it is a ceiling only because a theorem says so.
 
-Both ends were re-checked by programs written by a referee who was given the definitions but not our code. The ceiling re-check is a full second verifier. The floor re-check is an exact evaluator that agrees with our kernel to about 3e-17 at depths 11 and 12; the full-depth floor (depth 24) rests on a written and refereed rounding-error proof. Nothing here says where C lies inside the interval, or that either recipe is best possible.
+**The surprise.** You never have to try every long message: checking every single step against one well-chosen table bounds them all. That theorem is from 2019 and 2023 work by Huleihel, Sabag, Permuter and co-authors.
+
+**What was missing.** The best proven interval we could find in print is 0.5 to 0.585. The commonly quoted lower end 0.572 we could not trace to a proof (it lies below our floor, so nothing is contradicted).
+
+**Where we are.** **0.5749319 ≤ C ≤ 0.5749683**, about 2,300 times narrower. The floor recipe looks back at the lengths of the last three runs of one colour; the ceiling table guesses from the last 15 balls out. A referee seat of our own, given the definitions but not our code, re-checked the ceiling in full and the floor at depths 11 and 12 of its computation; the full floor, at depth 24, rests on a written, refereed rounding-error proof. Of ten sealed tests, seven held, two failed and one was void; all are kept. The floor assumes the computer rounds +, −, ×, ÷ correctly: tested, not proved. The checks are our own AI-assisted seats, not peer review. Nothing here says where C lies inside the interval, or that either recipe is best. We do not claim to be first (search to 22 November 2026; three sources could not be opened).
+
+**Why it matters.** Blackwell's 65-year-old question now has its two ends 0.0000363 apart, each resting on an exact object anyone can re-check (the ceiling in under a second). Our estimates say a large further step needs a new idea, not more compute.
 
 ## Start here
 
