@@ -6,7 +6,7 @@ Moki & Julio (AI-assisted) · version 1.0
 
 Every file in this package: what it is for, where it came from in the working folder, and whether it was changed on the way ("yes": see PATCHES.md), copied byte for byte ("no"), or written for this release ("new"). `MANIFEST.sha256` holds the checksum of every file listed here.
 
-101 files listed here, plus `MANIFEST.sha256` itself.
+104 files listed here, plus `MANIFEST.sha256` itself.
 
 | file | purpose | source | changed |
 |---|---|---|---|
@@ -58,7 +58,10 @@ Every file in this package: what it is for, where it came from in the working fo
 | `data/milestones/cert_col_k15_sm.json` | earlier milestone certificate or input | build-ub3/certs/cert_col_k15_sm.json | no |
 | `data/milestones/cert_col_k7_from_d8k7.json` | earlier milestone certificate or input | build-ub3/certs/cert_col_k7_from_d8k7.json | no |
 | `data/milestones/s9_d100000_z0.0005.txt` | earlier milestone certificate or input | build-lb3/s9_d100000_z0.0005.txt | no |
-| `figures/gap_history.png` | figure | new | new |
+| `figures/CAPTIONS.md` | what the front-page figure shows, and the source of every plotted number | new | new |
+| `figures/gap_history.png` | figure of version 1.0 (drawn by code/figure/make_gap_history.py) | new | new |
+| `figures/gap_history.svg` | front-page figure (drawn by figures/make_figures.py) | new | new |
+| `figures/make_figures.py` | figure script for gap_history.svg (code) | new | new |
 | `proofs/ERROR-LEMMA2-FIX.md` | written proof | build-lb3/ERROR-LEMMA2-FIX.md | no |
 | `proofs/ERROR-LEMMA2.md` | written proof | build-lb3/ERROR-LEMMA2.md | no |
 | `proofs/PROOF-COLLAPSE-FIXES.md` | written proof | fixes/PROOF-COLLAPSE-FIXES.md | no |

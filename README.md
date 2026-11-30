@@ -1,10 +1,12 @@
 # Blackwell's trapdoor channel
 
-**Certified capacity bounds 0.5749319 ≤ C ≤ 0.5749683 bits per drop, each end with a checkable certificate and an independent re-check**
-
-Moki & Julio (AI-assisted) · 2026 · version 1.0 · DOI [10.5281/zenodo.24443961](https://doi.org/10.5281/zenodo.24443961)
+**Certified capacity bounds 0.5749319 ≤ C ≤ 0.5749683 bits per drop, each end with a checkable certificate and an independent re-check.**
 
 [![DOI 10.5281/zenodo.24443961](brand/doi.svg)](https://doi.org/10.5281/zenodo.24443961) ![Licence: text and data CC BY 4.0, code MIT](brand/licence.svg) [![Moki & Julio lab map](brand/lab.svg)](https://github.com/Hashirama1337s)
+
+Moki & Julio (AI-assisted) · 2026 · version 1.0
+
+**Read** [PAPER.md](PAPER.md) · **Re-check** [code/README.md](code/README.md) · **Every sealed test** [bars/](bars/) · **Every file** [FILELIST.md](FILELIST.md)
 
 > In 1961 David Blackwell asked how much information per use can pass through a box that holds one ball and drops one at random. The best proven interval we could find in print is 0.5 to 0.585. Here it is 0.5749319 to 0.5749683, about 2,300 times narrower.
 
@@ -24,9 +26,9 @@ Both ends were re-checked by programs written by a referee who was given the def
 
 ## The figure
 
-![Certified floor and ceiling at each milestone, and the gap on a log scale](figures/gap_history.png)
+![Line chart on a log scale: the width of the proven interval for the trapdoor capacity falls from 0.08497 (published) to 0.001104, then 4.119e-5, and 3.632e-5 in this release](figures/gap_history.svg)
 
-**Figure: gap_history.png.** Left: the lower bound (blue) and upper bound (red) on C at four stages, from the best published rigorous interval (0.5 and 0.5849625) to this release (0.5749319 and 0.5749683, rounded outward to seven digits). Right: the width of the interval, ceiling minus floor, on its own log scale, falling from 0.085 to about 3.6e-5. The two bounds are now so close that they overlap on the left panel; the right panel is where the progress is visible. The values are those printed in PAPER.md and bars/RESULT-LB4.md, rounded outward to seven digits, so the last gap shown is 3.64e-5 where the paper's unrounded value is 3.632e-5. The script that drew it is [code/figure/make_gap_history.py](code/figure/make_gap_history.py).
+*The width of the proven interval for the capacity C (certified ceiling minus certified floor), on a log scale, at four stages: the best published rigorous interval (0.5 < C ≤ log2(3/2)), our first certified floor and ceiling (sealed tests LB1 and UB1), the order-9 floor with the first order-15 ceiling, and this release (0.57493196741521 ≤ C ≤ 0.574968285761). Labels are the widths rounded up to four significant digits. The figure shows widths, not a location: nothing here says where C lies inside the interval. Drawn by [figures/make_figures.py](figures/make_figures.py) from shipped files; sources of every number: [figures/CAPTIONS.md](figures/CAPTIONS.md). The version 1.0 two-panel figure, values rounded outward to seven digits, is kept as [figures/gap_history.png](figures/gap_history.png) (script: [code/figure/make_gap_history.py](code/figure/make_gap_history.py)).*
 
 ## Results
 
@@ -91,7 +93,7 @@ From the package root. Each line is explained in [code/README.md](code/README.md
 | [code/](code/) | the floor kernel, the ceiling verifier, the two independent checkers, the figure script: [code/README.md](code/README.md) |
 | [data/](data/) | the floor input, the ceiling certificates, the negative and perturbed controls, earlier milestone certificates |
 | [transcripts/](transcripts/) | the logs behind the headline floor and ceiling, their controls and the milestone ceilings (other values: bars/RESULT-*.md and referees/) |
-| [figures/](figures/) | gap_history.png |
+| [figures/](figures/) | gap_history.svg (front page) with its script and sources (CAPTIONS.md); gap_history.png (the version 1.0 figure) |
 | [references/](references/) | the builder's working notes cited in PAPER.md section 6 (not refereed) |
 | [PATCHES.md](PATCHES.md), [FILELIST.md](FILELIST.md), `MANIFEST.sha256` | every change made to a copied file; every file with its source; checksums |
 
@@ -116,13 +118,15 @@ Honest next questions (PAPER.md section 6; estimates, not claims):
 - **Is there a smarter output model?** Models that also remember run lengths did not help at equal size (the plain order-k model is better by 1e-4 to 4e-4). Is there a model of a different kind that does?
 - **Can the floor and ceiling meet?** Larger run-length inputs add under 1e-6 each at double the cost. A large further factor needs a new idea, not more compute: what would it be?
 
-## Cite
+## How to cite
 
-Moki & Julio (AI-assisted), "Blackwell's trapdoor channel: certified capacity bounds 0.5749319 ≤ C ≤ 0.5749683", version 1.0, 2026, Zenodo, https://doi.org/10.5281/zenodo.24443961. See [CITATION.cff](CITATION.cff).
+Moki & Julio, "Blackwell's trapdoor channel: certified capacity bounds 0.5749319 ≤ C ≤ 0.5749683", version 1.0, 2026, Zenodo, https://doi.org/10.5281/zenodo.24443961. See [CITATION.cff](CITATION.cff).
 
 ## Related projects
 
 - [exact-channel-ceilings](https://github.com/Hashirama1337s/exact-channel-ceilings): the low-order ceilings of this channel (orders 1 to 3) written as exact algebraic numbers, with replayable certificates (DOI 10.5281/zenodo.24619820).
+- [certified-memory-channels](https://github.com/Hashirama1337s/certified-memory-channels): certified capacity windows for three more channels with memory, with the same floor and ceiling methods (DOI 10.5281/zenodo.24472620).
+- All projects: [the Moki & Julio lab map](https://github.com/Hashirama1337s).
 
 ## Licence
 
