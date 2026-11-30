@@ -12,17 +12,19 @@ Moki & Julio (AI-assisted) · 2026 · version 1.0
 
 ## In plain words
 
-**The big question.** A box holds one ball, black or white. You drop a ball in, and one of the two inside falls out at random. Someone watching the balls fall out tries to read your message. How many bits per drop can get through? That is the capacity C. David Blackwell asked in 1961, and nobody knows its exact value.
+**The big question.** A box holds one ball, black or white. You drop a ball in, and one of the two inside falls out at random. A watcher reads the balls that fall. How many bits of your message can get through per drop? David Blackwell asked in 1961, and nobody knows.
 
-**The picture.** Information is surprise. Let the watcher keep a table of guesses about the next ball out. If no way of dropping balls can surprise that table by more than r bits per drop, beyond the surprise the box's own coin flip causes anyway, you cannot be getting more than r bits across: r is a **ceiling** on C. The **floor** is the plain side: one explicit recipe for choosing balls, whose rate we compute with every rounding error bounded. **Where the picture breaks.** The surprise bound must hold for every possible input, so we check every step in exact arithmetic, rounding upward; and it is a ceiling only because a theorem says so.
+**The picture.** Information is surprise. Give the watcher a table of guesses about the next ball. If nothing you do can surprise that table by more than r bits per drop, beyond the surprise the box's own coin flip causes anyway, you cannot be sending more than r: that is a **ceiling**. The **floor** is the plain side: one explicit way of choosing balls, whose rate we compute with every rounding error bounded. **Where the picture breaks.** The surprise bound must hold for every input, so we check every step exactly, rounding upward; and it is a ceiling only because a theorem says so.
 
-**The surprise.** You never have to try every long message: checking every single step against one well-chosen table bounds them all. That theorem is from 2019 and 2023 work by Huleihel, Sabag, Permuter and co-authors.
+**The surprise.** You never have to try every long message: checking each single step against one well-chosen table bounds them all. That theorem is from 2019 and 2023 work by Huleihel, Sabag, Permuter and co-authors.
 
-**What was missing.** The best proven interval we could find in print is 0.5 to 0.585. The commonly quoted lower end 0.572 we could not trace to a proof (it lies below our floor, so nothing is contradicted).
+**What was missing.** The best proven range we could find in print was 0.5 to 0.585. The often-quoted floor 0.572 (Kobayashi et al. 2003) we could not trace to a proof (the 2003 paper itself we could not open).
 
-**Where we are.** **0.5749319 ≤ C ≤ 0.5749683**, about 2,300 times narrower. The floor recipe looks back at the lengths of the last three runs of one colour; the ceiling table guesses from the last 15 balls out. A referee seat of our own, given the definitions but not our code, re-checked the ceiling in full and the floor at depths 11 and 12 of its computation; the full floor, at depth 24, rests on a written, refereed rounding-error proof. Of ten sealed tests, seven held, two failed and one was void; all are kept. The floor assumes the computer rounds +, −, ×, ÷ correctly: tested, not proved. The checks are our own AI-assisted seats, not peer review. Nothing here says where C lies inside the interval, or that either recipe is best. We do not claim to be first (search to 22 November 2026; three sources could not be opened).
+**Where we are.** The answer lies between **0.5749319 and 0.5749683** bits per drop, a sliver of that old range. Both ends were re-checked by a referee seat of our own (the floor only in part), AI-assisted; nothing here is peer reviewed, and we do not claim to be first; full limits below.
 
-**Why it matters.** Blackwell's 65-year-old question now has its two ends 0.0000363 apart, each resting on an exact object anyone can re-check (the ceiling in under a second). Our estimates say a large further step needs a new idea, not more compute.
+**Why it matters.** A 65-year-old question now has its two ends almost touching, each resting on an exact object anyone can re-check. Closing the rest, by our estimates, needs a new idea, not more compute.
+
+**If you want to build on this.** Check the ceiling yourself in under a second: `python code/ceiling/verify_collapsed.py data/ceiling/cert_col_k15_cont_claim.json` prints `PASS`.
 
 ## Start here
 
@@ -70,6 +72,7 @@ The headline computations were predicted in a sealed file (hashed before the run
 
 ## What we do not claim
 
+- Peer review. Every check here, including the referee re-checks, was made by seats of our own AI-assisted lab; nothing here is peer reviewed.
 - That either recipe is optimal, or anything about where C lies inside the interval.
 - A closed form for C.
 - Any feedback capacity. The shortcut proof uses that the codeword is fixed in advance.
