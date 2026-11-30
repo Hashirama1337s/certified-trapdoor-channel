@@ -6,7 +6,7 @@ Moki & Julio (AI-assisted) · version 1.0
 
 Every file in this package: what it is for, where it came from in the working folder, and whether it was changed on the way ("yes": see PATCHES.md), copied byte for byte ("no"), or written for this release ("new"). `MANIFEST.sha256` holds the checksum of every file listed here.
 
-104 files listed here, plus `MANIFEST.sha256` itself.
+106 files listed here, plus `MANIFEST.sha256` itself.
 
 | file | purpose | source | changed |
 |---|---|---|---|
@@ -62,6 +62,7 @@ Every file in this package: what it is for, where it came from in the working fo
 | `figures/gap_history.png` | figure of version 1.0 (drawn by code/figure/make_gap_history.py) | new | new |
 | `figures/gap_history.svg` | front-page figure (drawn by figures/make_figures.py) | new | new |
 | `figures/make_figures.py` | figure script for gap_history.svg (code) | new | new |
+| `paper.pdf` | the paper typeset as a PDF (title page, maths, figures); made from the Markdown by tools/make_pdf.py | new | new |
 | `proofs/ERROR-LEMMA2-FIX.md` | written proof | build-lb3/ERROR-LEMMA2-FIX.md | no |
 | `proofs/ERROR-LEMMA2.md` | written proof | build-lb3/ERROR-LEMMA2.md | no |
 | `proofs/PROOF-COLLAPSE-FIXES.md` | written proof | fixes/PROOF-COLLAPSE-FIXES.md | no |
@@ -76,6 +77,7 @@ Every file in this package: what it is for, where it came from in the working fo
 | `referees/REFEREE-UB1.md` | referee report | REFEREE-UB1.md | no |
 | `referees/REFEREE-UB3.md` | referee report | REFEREE-UB3.md | yes |
 | `references/NOTES-UB4.md` | builder's working note (not refereed) | build-ub4/NOTES.md | yes |
+| `tools/make_pdf.py` | typesets the paper as paper.pdf (Markdown, KaTeX, print to PDF) | new | new |
 | `transcripts/ceiling-referee/bf.out` | program transcript cited by PAPER.md | referee/ub3/bf.out | no |
 | `transcripts/ceiling-referee/run_big.out` | program transcript cited by PAPER.md | referee/ub3/run_big.out | yes |
 | `transcripts/ceiling-referee/run_small.out` | program transcript cited by PAPER.md | referee/ub3/run_small.out | yes |
