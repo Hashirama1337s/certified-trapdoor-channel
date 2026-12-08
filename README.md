@@ -12,19 +12,44 @@ Moki & Julio (AI-assisted) · 2026 · version 1.0
 
 ## In plain words
 
-**The big question.** A box holds one ball, black or white. You drop a ball in, and one of the two inside falls out at random. A watcher reads the balls that fall. How many bits of your message can get through per drop? David Blackwell asked in 1961, and nobody knows.
+**The question.** A box holds one ball, black or white. You drop a ball in, and one of the two balls now inside falls
+out at random. A watcher sees only the balls that fall out. How many bits of your message can get through per drop?
+David Blackwell asked in 1961, and nobody knows.
 
-**The picture.** Information is surprise. Give the watcher a table of guesses about the next ball. If nothing you do can surprise that table by more than r bits per drop, beyond the surprise the box's own coin flip causes anyway, you cannot be sending more than r: that is a **ceiling**. The **floor** is the plain side: one explicit way of choosing balls, whose rate we compute with every rounding error bounded. **Where the picture breaks.** The surprise bound must hold for every input, so we check every step exactly, rounding upward; and it is a ceiling only because a theorem says so.
+**The analogy.** Information is surprise. Picture the watcher holding a crib sheet: odds for the next ball, based on
+the last 15 balls out. Every drop, the box's own coin flip surprises the sheet a little whatever you do, and that part
+carries none of your message. If nothing you send can surprise the sheet by more than r bits per drop beyond that,
+you cannot be getting more than r bits across: that is the **ceiling**. The **floor** is the plain side: one explicit
+recipe for choosing balls, whose rate we compute with every rounding error bounded. Where the picture breaks: the sheet
+must hold against every possible input, so every case is checked exactly, with every rounding pushed upward; and
+"surprise caps the rate" is a theorem, not common sense.
 
-**The surprise.** You never have to try every long message: checking each single step against one well-chosen table bounds them all. That theorem is from 2019 and 2023 work by Huleihel, Sabag, Permuter and co-authors.
+**The surprise.** You never have to try every long message. Checking each single drop against one well-chosen sheet
+bounds them all at once. That theorem is from 2019 and 2023 work by Huleihel, Sabag, Permuter and co-authors.
 
-**What was missing.** The best proven range we could find in print was 0.5 to 0.585. The often-quoted floor 0.572 (Kobayashi et al. 2003) we could not trace to a proof (the 2003 paper itself we could not open).
+**What nobody knew.** The best proven range we could find in print was 0.5 to 0.585. The often-quoted floor 0.572
+(Kobayashi et al. 2003) we could not trace to a proof (the 2003 paper itself we could not open). Our search of arXiv,
+Zenodo, OpenAlex and Semantic Scholar, to 2026-11-22, found no proven ceiling below 0.5849625 and no traceable proof of
+a floor above 0.5. We do not claim to be the first to tighten these bounds.
 
-**Where we are.** The answer lies between **0.5749319 and 0.5749683** bits per drop, a sliver of that old range. Both ends were re-checked by a referee seat of our own (the floor only in part), AI-assisted; nothing here is peer reviewed, and we do not claim to be first; full limits below.
+**Where we are.** The answer lies between **0.5749319 and 0.5749683** bits per drop, both ends `CERTIFIED`: about
+2,300 times narrower than that old range. The ceiling was re-checked by a second program written from the definitions
+alone; the floor was re-checked that way only at shallower depths (11 and 12), and its full-depth value rests on a
+refereed rounding-error proof. We wrote ten predictions down and hashed them before running. Seven held. Two
+`FAILED`: in one, our tolerance forgot a 14-digit print truncation; in the other, a control could not fire because it
+nudged a state the recipe never visits (every value check passed). One was `VOID`, because it ran before its seal went
+through; its sealed replacement held. Nothing here is peer reviewed.
 
-**Why it matters.** A 65-year-old question now has its two ends almost touching, each resting on an exact object anyone can re-check. Closing the rest, by our estimates, needs a new idea, not more compute.
+**Why it matters.** A 65-year-old question now has its two ends almost touching, each resting on an exact object,
+released here, that anyone can re-check.
 
-**If you want to build on this.** Check the ceiling yourself in under a second: `python code/ceiling/verify_collapsed.py data/ceiling/cert_col_k15_cont_claim.json` prints `PASS`.
+**Magic-trick line.** One crib sheet, checked one drop at a time, caps every message of every length.
+
+**Ceiling line.** A gap of 3.632e-5 is left, and nothing here says where in it the answer lies; by our estimates,
+closing it needs a new idea, not more compute. Feedback capacity is not covered.
+
+If you want to build on this, check the ceiling yourself in under a second:
+`python code/ceiling/verify_collapsed.py data/ceiling/cert_col_k15_cont_claim.json` prints `PASS`.
 
 ## Start here
 
