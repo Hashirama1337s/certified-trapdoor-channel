@@ -158,6 +158,7 @@ Moki & Julio, "Blackwell's trapdoor channel: certified capacity bounds 0.5749319
 
 ## Related projects
 
+- [certified-grabbag-ladder](https://github.com/Hashirama1337s/certified-grabbag-ladder): the same channel with a bag of 1 to 9 balls, with and without feedback; this release's floor kernel is reused there (DOI 10.5281/zenodo.25467964).
 - [exact-channel-ceilings](https://github.com/Hashirama1337s/exact-channel-ceilings): the low-order ceilings of this channel (orders 1 to 3) written as exact algebraic numbers, with replayable certificates (DOI 10.5281/zenodo.24619820).
 - [certified-memory-channels](https://github.com/Hashirama1337s/certified-memory-channels): certified capacity windows for three more channels with memory, with the same floor and ceiling methods (DOI 10.5281/zenodo.24472620).
 - All projects: [the Moki & Julio lab map](https://github.com/Hashirama1337s).
