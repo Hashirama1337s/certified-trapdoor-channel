@@ -1,6 +1,6 @@
 # Blackwell's trapdoor channel
 
-**Certified capacity bounds 0.5749319 ≤ C ≤ 0.5749683 bits per drop, each end with a checkable certificate and an independent re-check.**
+**Drop a ball into a box that holds one, and one of the two falls out at random. How much can you say that way? The answer lies between 0.5749319 and 0.5749683 bits per drop, with both ends certified.**
 
 ![Blackwell's trapdoor: Drop a ball in, a random one falls out. How much can you say? 0.57495 bits, per drop, to within 0.00002.](brand/header.svg)
 
@@ -12,7 +12,36 @@ Moki & Julio (AI-assisted) · 2026 · version 1.0
 
 > In 1961 David Blackwell asked how much information per use can pass through a box that holds one ball and drops one at random. The best proven interval we could find in print is 0.5 to 0.585. Here it is 0.5749319 to 0.5749683, about 2,300 times narrower.
 
+## At a glance
+
+| | |
+|---|---|
+| **What we found** | The capacity lies between 0.5749319 and 0.5749683 bits per drop. |
+| **How sure we are** | Both ends are certified, with independent re-checks (the floor's at shallower depths). Not yet reviewed by a human expert. |
+| **Still open** | Where in that gap the answer lies. |
+
 ## In plain words
+
+**The question.** A box holds one ball, black or white. You drop a ball in, and one of the two now inside falls out at random. A watcher sees only the balls that fall out. How much of your message gets through per drop? David Blackwell asked in 1961, and nobody knows exactly.
+
+**The analogy.** Give the watcher a crib sheet with odds for the next ball, based on the last 15 balls out. Part of every surprise is just the box's own coin flip. If nothing you send can add more than a certain surprise per drop, you cannot be saying more than that.
+
+**The surprise.** You never have to try every long message. Checking each single drop against one good sheet bounds them all at once. That theorem is by Huleihel, Sabag, Permuter and co-authors.
+
+**What nobody knew.** The best proven range we could find in print was 0.5 to 0.585. We do not claim to be the first to tighten it.
+
+**Where we are.** Our window is about 2,300 times narrower than that range. Of ten tests, seven held, two failed, and one was void because it ran before its prediction was sealed.
+
+**Why it matters.** A question from 1961 now has its two ends almost touching, and anyone can re-check both.
+
+**Magic-trick line.** One crib sheet, checked one drop at a time, caps every message of every length.
+
+**Ceiling line.** A gap of 0.0000363 is left. By our estimates, closing it needs a new idea, not more computing.
+
+<details>
+<summary><b>The longer story: credits, exact numbers and every miss</b></summary>
+
+**The claim in full.** Certified capacity bounds 0.5749319 ≤ C ≤ 0.5749683 bits per drop, each end with a checkable certificate and an independent re-check.
 
 **The question.** A box holds one ball, black or white. You drop a ball in, and one of the two balls now inside falls
 out at random. A watcher sees only the balls that fall out. How many bits of your message can get through per drop?
@@ -49,6 +78,8 @@ released here, that anyone can re-check.
 
 **Ceiling line.** A gap of 3.632e-5 is left, and nothing here says where in it the answer lies; by our estimates,
 closing it needs a new idea, not more compute. Feedback capacity is not covered.
+
+</details>
 
 If you want to build on this, check the ceiling yourself in under a second:
 `python code/ceiling/verify_collapsed.py data/ceiling/cert_col_k15_cont_claim.json` prints `PASS`.
