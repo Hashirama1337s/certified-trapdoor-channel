@@ -2,6 +2,8 @@
 
 **Certified capacity bounds 0.5749319 ≤ C ≤ 0.5749683 bits per drop, each end with a checkable certificate and an independent re-check.**
 
+![Blackwell's trapdoor: Drop a ball in, a random one falls out. How much can you say? 0.57495 bits, per drop, to within 0.00002.](brand/header.svg)
+
 [![DOI 10.5281/zenodo.24443961](brand/doi.svg)](https://doi.org/10.5281/zenodo.24443961) ![Licence: text and data CC BY 4.0, code MIT](brand/licence.svg) [![Moki & Julio lab map](brand/lab.svg)](https://github.com/Hashirama1337s)
 
 Moki & Julio (AI-assisted) · 2026 · version 1.0
