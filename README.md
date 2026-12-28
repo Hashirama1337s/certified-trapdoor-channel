@@ -177,6 +177,20 @@ D. Blackwell (the problem); Kobayashi, Morita and Hoshi, and Kobayashi (earlier 
 - **The full-depth floor was not independently re-evaluated.** The referee's evaluator was run at depths 11 and 12 only; depth 24 rests on the refereed error proof and on two chunkings of our kernel agreeing.
 - **Nothing here is about optimality.** The floor recipe and the ceiling model are not claimed to be the best of their kind.
 
+## People carrying these questions further
+
+With thanks. We have not re-run this work, and it is not a review of this repository. The exact version we read is in a
+[dated record](https://hashirama1337s.github.io/for-human-reviewers/outside-work-2026-12-28.md)
+(28 December 2026, SHA-256 `a34a926bb072adc6bb7e65cc2794864c4a917d011ed4c583f75caf34f99d258f`).
+
+- **Gökhan Mergen** ([preprint, 27 December 2026](https://www.gokhanmergen.com/agentic-information-theory/papers/trapdoor-capacity-certified-bracket.html);
+  we read its web page, not the full PDF) reports that no stationary Markov input of finite order reaches the capacity: a
+  sender whose choices depend only on a fixed number of its own past inputs always leaves something on the table. It also gives a sequence of ceilings
+  that closes in on the capacity, with error at most 5/k for window length k. Its certified interval is 0.5748757951 to
+  0.5749650010. Our floor is higher and its ceiling is lower, so if both stand the capacity lies between **0.5749319 and
+  0.5749650010**. The page says that the work was done by AI agents under human direction, with Lean proofs or certified
+  computation for the main results, and without separate human review.
+
 ## Open doors
 
 Honest next questions (PAPER.md section 6; estimates, not claims):
