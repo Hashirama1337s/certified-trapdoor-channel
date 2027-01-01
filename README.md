@@ -1,4 +1,4 @@
-# Blackwell's trapdoor channel
+# Drop a ball in, a random one falls out: Blackwell's trapdoor channel, to within 0.00004 bits
 
 **Drop a ball into a box that holds one, and one of the two falls out at random. How much can you say that way? The answer lies between 0.5749319 and 0.5749683 bits per drop, with both ends certified.**
 
