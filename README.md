@@ -10,7 +10,7 @@ Moki & Julio (AI-assisted) · 2026 · version 1.0
 
 **Read** [PAPER.md](PAPER.md) · **PDF** [paper.pdf](paper.pdf) · **Re-check** [code/README.md](code/README.md) · **Every sealed test** [bars/](bars/) · **Every file** [FILELIST.md](FILELIST.md)
 
-> In 1961 David Blackwell asked how much information per use can pass through a box that holds one ball and drops one at random. The best proven interval we could find in print is 0.5 to 0.585. Here it is 0.5749319 to 0.5749683, about 2,300 times narrower.
+> In 1961 David Blackwell asked how much information per use can pass through a box that holds one ball and drops one at random. The best proven interval we could find in print before this release was 0.5 to 0.585. Here it is 0.5749319 to 0.5749683, about 2,300 times narrower.
 
 ## At a glance
 
@@ -18,7 +18,7 @@ Moki & Julio (AI-assisted) · 2026 · version 1.0
 |---|---|
 | **What we found** | The capacity lies between 0.5749319 and 0.5749683 bits per drop. |
 | **How sure we are** | Both ends are certified, with independent re-checks (the floor's at shallower depths). Not yet reviewed by a human expert. |
-| **Still open** | Where in that gap the answer lies. |
+| **Still open** | Where in that gap the answer lies (others have since reported a narrower window, see below). |
 
 ## In plain words
 
@@ -179,25 +179,46 @@ D. Blackwell (the problem); Kobayashi, Morita and Hoshi, and Kobayashi (earlier 
 
 ## People carrying these questions further
 
-With thanks. We have not re-run this work, and it is not a review of this repository. The exact version we read is in a
-[dated record](https://hashirama1337s.github.io/for-human-reviewers/outside-work-2026-12-28.md)
-(28 December 2026, SHA-256 `a34a926bb072adc6bb7e65cc2794864c4a917d011ed4c583f75caf34f99d258f`).
+With thanks. We have not re-run these works, and none is a review of this repository. The exact versions we read are in dated
+records: [1 January 2027](https://hashirama1337s.github.io/for-human-reviewers/outside-work-2027-01-01.md) (SHA-256 `61f950cd143c614ff9412d60aadfdf3da30921bd50d8dec6f70807cb2c6a54dd`) and
+[28 December 2026](https://hashirama1337s.github.io/for-human-reviewers/outside-work-2026-12-28.md)
+(SHA-256 `b9a46294a82ef67dab0928e813809e2d9f7a69d479064dacbf25c9cbe467366d`).
 
-- **Gökhan Mergen** ([preprint, 27 December 2026](https://www.gokhanmergen.com/agentic-information-theory/papers/trapdoor-capacity-certified-bracket.html);
-  we read its web page, not the full PDF) reports that no stationary Markov input of finite order reaches the capacity: a
-  sender whose choices depend only on a fixed number of its own past inputs always leaves something on the table. It also gives a sequence of ceilings
-  that closes in on the capacity, with error at most 5/k for window length k. Its certified interval is 0.5748757951 to
-  0.5749650010. Our floor is higher and its ceiling is lower, so if both stand the capacity lies between **0.5749319 and
-  0.5749650010**. The page says that the work was done by AI agents under human direction, with Lean proofs or certified
-  computation for the main results, and without separate human review.
+- **Eitan Spivak** and **Haim H. Permuter**, Ben-Gurion University of the Negev
+  ([preliminary version, 29 December 2026](https://doi.org/10.5281/zenodo.25757426)), report a narrower window:
+  **0.57495366 to 0.57496354**. It lies inside ours and is a little over a quarter of its width. They use this record as one of two
+  benchmarks. Their floor and ceiling close in on the same value as the memory grows, and at order 15, testing later outputs takes the
+  ceiling below anything our kind of model can reach at that order.
+- The **Information Theory Collaboration** ([preprint, 27 December 2026](https://infotheorycollab.github.io/papers/trapdoor-capacity-certified-bracket.html),
+  [Zenodo](https://doi.org/10.5281/zenodo.25777329); we read its web page, not the full PDF) reports that no stationary Markov input of finite order reaches the
+  capacity: a sender whose choices depend only on a fixed number of its own past inputs always leaves something on the table. It
+  also gives a sequence of ceilings that closes in on the capacity, with error at most 5/k for window length k. Its certified
+  interval is 0.5748757951 to 0.5749650010. The page says that the work was done by AI agents under human direction, with Lean
+  proofs or certified computation for the main results, and without separate human review.
 
 ## Open doors
 
 Honest next questions (PAPER.md section 6; estimates, not claims):
 
-- **How far can the ceiling family go?** Each added order improves the ceiling by less than the one before (ratios about 0.64 to 0.73) while the work grows 2.6 to 6 times per order. Extrapolating puts the limit of this family between the certified floor and about 0.57496 (`ESTIMATE`). Is that extrapolation right?
-- **Is there a smarter output model?** Models that also remember run lengths did not help at equal size (the plain order-k model is better by 1e-4 to 4e-4). Is there a model of a different kind that does?
-- **Can the floor and ceiling meet?** Larger run-length inputs add under 1e-6 each at double the cost. A large further factor needs a new idea, not more compute: what would it be?
+- **How far can the ceiling family go?** Each added order improves the ceiling by less than the one before (ratios
+  about 0.64 to 0.73) while the work grows 2.6 to 6 times per order. Extrapolating puts the limit of this family
+  between the certified floor and about 0.57496 (`ESTIMATE`). Is that extrapolation right? *Status:* partly answered,
+  if the results stand (updated 1 January 2027): the Information Theory Collaboration ([preprint, 27 December
+  2026](https://doi.org/10.5281/zenodo.25777329)) reports a sequence of ceilings that closes in on the capacity
+  itself, and Eitan Spivak and Haim H. Permuter ([29 December 2026](https://doi.org/10.5281/zenodo.25757426)) report
+  0.57495366 ≤ C ≤ 0.57496354. Our estimate 0.57496 lies inside that window. Whether their sequence is exactly our
+  family we have not checked.
+- **Is there a smarter output model?** Models that also remember run lengths did not help at equal size (the plain
+  order-k model is better by 1e-4 to 4e-4). Is there a model of a different kind that does? *Status:* answered, if the
+  argument stands (updated 1 January 2027): Eitan Spivak and Haim H. Permuter ([preliminary version, 29 December
+  2026](https://doi.org/10.5281/zenodo.25757426)) also test the next nine outputs, and report that at order 15 this
+  goes strictly below anything the ordinary model of that order can reach. With thanks; we have not checked it.
+- **Can the floor and ceiling meet?** Larger run-length inputs add under 1e-6 each at double the cost. A large further
+  factor needs a new idea, not more compute: what would it be? *Status:* partly answered, if the argument stands
+  (updated 1 January 2027): Eitan Spivak and Haim H. Permuter ([29 December
+  2026](https://doi.org/10.5281/zenodo.25757426)) give a floor and a ceiling that meet in the limit of long memory,
+  and a window 0.57495366 to 0.57496354, inside ours and a little over a quarter of its width. An exact value is still not
+  known, as far as we found.
 
 ## How to cite
 
