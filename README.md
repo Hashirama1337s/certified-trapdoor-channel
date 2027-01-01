@@ -2,7 +2,9 @@
 
 **Drop a ball into a box that holds one, and one of the two falls out at random. How much can you say that way? The answer lies between 0.5749319 and 0.5749683 bits per drop, with both ends certified.**
 
-![Blackwell's trapdoor: Drop a ball in, a random one falls out. How much can you say? 0.57495 bits, per drop, to within 0.00002.](brand/header.svg)
+<p align="center"><a href="https://hashirama1337s.github.io/projects/certified-trapdoor-channel/"><picture><source media="(prefers-color-scheme: dark)" srcset="brand/plate-dark.svg"><img src="brand/plate-light.svg" width="100%" alt="Four nested horns of colour opening to the right: three blues and, innermost, yellow. Each is a proven or reported window around one unknown number, and each flares open further along as the zoom grows"></picture></a></p>
+
+<p align="center"><b>A number from 1961, trapped in a sliver.</b> The picture is drawn from this project's own numbers or equations. <a href="https://hashirama1337s.github.io/projects/certified-trapdoor-channel/">Open it and move it yourself</a>.</p>
 
 [![DOI 10.5281/zenodo.24443961](brand/doi.svg)](https://doi.org/10.5281/zenodo.24443961) ![Licence: text and data CC BY 4.0, code MIT](brand/licence.svg) [![Moki & Julio lab map](brand/lab.svg)](https://github.com/Hashirama1337s)
 
